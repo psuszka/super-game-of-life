@@ -62,6 +62,20 @@ class BoardTest {
     }
 
     @Test
+    void randomBoardAllCellsAccessible() {
+        // when
+        Board board = Board.random();
+        // then
+        assertDoesNotThrow(() -> {
+            for (int y = 0; y < Board.HEIGHT; y++) {
+                for (int x = 0; x < Board.WIDTH; x++) {
+                    board.cellAt(x, y);
+                }
+            }
+        });
+    }
+
+    @Test
     void constructorDefensivelyCopiesInput() {
         // given
         Cell[][] cells = deadCells();
