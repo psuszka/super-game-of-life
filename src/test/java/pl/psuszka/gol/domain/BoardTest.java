@@ -85,4 +85,91 @@ class BoardTest {
         // then
         assertFalse(board.cellAt(0, 0).isAlive());
     }
+
+    @Test
+    void liveCellWithOneLiveNeighborDies() {
+        // given
+        Cell[][] cells = deadCells();
+        cells[5][5] = Cell.alive(); // cellAt(5,5)
+        cells[5][6] = Cell.alive(); // cellAt(6,5) — one neighbor
+        Board board = new Board(cells);
+        // when
+        Board next = board.nextGeneration();
+        // then
+        assertFalse(next.cellAt(5, 5).isAlive());
+    }
+
+    @Test
+    void liveCellWithTwoLiveNeighborsSurvives() {
+        // given
+        Cell[][] cells = deadCells();
+        cells[5][5] = Cell.alive(); // cellAt(5,5)
+        cells[5][4] = Cell.alive(); // cellAt(4,5)
+        cells[5][6] = Cell.alive(); // cellAt(6,5)
+        Board board = new Board(cells);
+        // when
+        Board next = board.nextGeneration();
+        // then
+        assertTrue(next.cellAt(5, 5).isAlive());
+    }
+
+    @Test
+    void liveCellWithThreeLiveNeighborsSurvives() {
+        // given
+        Cell[][] cells = deadCells();
+        cells[5][5] = Cell.alive(); // cellAt(5,5)
+        cells[5][4] = Cell.alive(); // cellAt(4,5)
+        cells[5][6] = Cell.alive(); // cellAt(6,5)
+        cells[4][5] = Cell.alive(); // cellAt(5,4)
+        Board board = new Board(cells);
+        // when
+        Board next = board.nextGeneration();
+        // then
+        assertTrue(next.cellAt(5, 5).isAlive());
+    }
+
+    @Test
+    void liveCellWithFourLiveNeighborsDies() {
+        // given
+        Cell[][] cells = deadCells();
+        cells[5][5] = Cell.alive(); // cellAt(5,5)
+        cells[5][4] = Cell.alive(); // cellAt(4,5)
+        cells[5][6] = Cell.alive(); // cellAt(6,5)
+        cells[4][5] = Cell.alive(); // cellAt(5,4)
+        cells[6][5] = Cell.alive(); // cellAt(5,6)
+        Board board = new Board(cells);
+        // when
+        Board next = board.nextGeneration();
+        // then
+        assertFalse(next.cellAt(5, 5).isAlive());
+    }
+
+    @Test
+    void deadCellWithThreeLiveNeighborsBecomesAlive() {
+        // given
+        Cell[][] cells = deadCells();
+        // cellAt(5,5) is dead
+        cells[5][4] = Cell.alive(); // cellAt(4,5)
+        cells[5][6] = Cell.alive(); // cellAt(6,5)
+        cells[4][5] = Cell.alive(); // cellAt(5,4)
+        Board board = new Board(cells);
+        // when
+        Board next = board.nextGeneration();
+        // then
+        assertTrue(next.cellAt(5, 5).isAlive());
+    }
+
+    @Test
+    void deadCellWithTwoLiveNeighborsRemainsDead() {
+        // given
+        Cell[][] cells = deadCells();
+        // cellAt(5,5) is dead
+        cells[5][4] = Cell.alive(); // cellAt(4,5)
+        cells[5][6] = Cell.alive(); // cellAt(6,5)
+        Board board = new Board(cells);
+        // when
+        Board next = board.nextGeneration();
+        // then
+        assertFalse(next.cellAt(5, 5).isAlive());
+    }
 }
