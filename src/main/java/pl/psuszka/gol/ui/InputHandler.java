@@ -33,7 +33,10 @@ public class InputHandler implements Closeable {
             ? "stty -icanon min 1 < /dev/tty"
             : "stty icanon < /dev/tty";
         try {
-            Runtime.getRuntime().exec(new String[]{"/bin/sh", "-c", cmd}).waitFor();
+            int exit = Runtime.getRuntime().exec(new String[]{"/bin/sh", "-c", cmd}).waitFor();
+            if (exit != 0) {
+                throw new IOException("stty failed with exit code " + exit);
+            }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }

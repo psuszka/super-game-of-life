@@ -3,6 +3,7 @@ package pl.psuszka.gol;
 import pl.psuszka.gol.domain.Board;
 import pl.psuszka.gol.domain.Game;
 import pl.psuszka.gol.storage.FileGameStorage;
+import pl.psuszka.gol.storage.GameStorage;
 import pl.psuszka.gol.ui.Command;
 import pl.psuszka.gol.ui.InputHandler;
 import pl.psuszka.gol.ui.TerminalRenderer;
@@ -12,7 +13,7 @@ import java.nio.file.Path;
 public class Main {
     public static void main(String[] args) throws IOException {
         Path savePath = Path.of("game.gol");
-        FileGameStorage storage = new FileGameStorage(savePath);
+        GameStorage storage = new FileGameStorage(savePath);
         Game game = new Game(Board.random());
         TerminalRenderer renderer = new TerminalRenderer();
 
